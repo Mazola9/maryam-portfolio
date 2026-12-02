@@ -340,11 +340,19 @@ document.getElementById('courses').innerHTML = courses.map((c,i) => `<details cl
 document.getElementById('steps').innerHTML = steps.map(([t,s,id]) => `<a class="step" href="${D(id)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(s)}</span></a>`).join('');
 
 const links = [...document.querySelectorAll('.sched a')];
+const schBox = document.getElementById('sched');
+let cur = '';
 const io = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) links.forEach(a => {
-    const on = a.dataset.id === e.target.id;
+  if (!e.isIntersecting || e.target.id === cur) return;
+  cur = e.target.id;
+  links.forEach(a => {
+    const on = a.dataset.id === cur;
     a.classList.toggle('on', on);
-    if (on) a.scrollIntoView({block:'nearest',inline:'nearest'});
+    if (on) {
+      /* يحرّك شريط الجدول أفقياً فقط، دون تحريك الصفحة */
+      const r = a.getBoundingClientRect(), s = schBox.getBoundingClientRect();
+      schBox.scrollBy({left: (r.left + r.width / 2) - (s.left + s.width / 2), behavior: 'smooth'});
+    }
   });
 }), {rootMargin:'-45% 0px -50% 0px'});
 schedule.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
