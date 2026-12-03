@@ -75,6 +75,8 @@ box-shadow:inset 0 -10px 0 rgba(0,0,0,.18),inset 0 6px 0 rgba(255,255,255,.28),0
 .tl li::before{content:"";position:absolute;inset-inline-start:4px;top:6px;width:22px;height:22px;border-radius:6px;background:var(--c,var(--blue));box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
 .tl b{display:block;font-size:18px}.tl span{color:var(--mute);font-size:15.5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.cert{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;padding:4px 14px;border-radius:999px;background:var(--grass);color:#fff;text-decoration:none;font-size:14px}
+.tl span{display:block}
 .chips li{background:var(--sky);border-radius:999px;padding:4px 14px;font-size:15px}
 
 /* corners (bachelor) */
@@ -265,14 +267,15 @@ const theories = [
   {n:'التعلم بالوسائط المتعددة',w:'ريتشارد ماير',i:'يتعلم الإنسان أعمق حين تُقدّم له الكلمة مع الصورة بتصميم لا يُثقل ذاكرته.',u:'أصمم القصة الرقمية بصوت وصورة متزامنين، ونص قليل واضح.'}
 ];
 
-const skills = ['Microsoft Office','العمل الجماعي','إدارة الوقت والتنظيم','القيادة وحس المسؤولية','سرعة التعلم والإنجاز','تحمّل ضغط العمل','الدقة في العمل','التعامل مع المنصات التعليمية','برنامج SPSS'];
+const skills = ['Microsoft Office','العمل الجماعي','إدارة الوقت والتنظيم','القيادة وحس المسؤولية','سرعة التعلم والإنجاز','تحمّل ضغط العمل','الدقة في العمل','التعامل مع المنصات التعليمية','برنامج SPSS','تصميم واجهات المستخدم UI'];
 
 const timeline = [
   {t:'بكالوريوس رياض الأطفال',d:'جامعة جازان',c:'#e2483a'},
   {t:'التدريب الميداني في الروضة',d:'أربعة أشهر: تعليم الحروف الأبجدية بطرق متنوعة ومرحة، وطرق التدريس الحديثة.',c:'#f6c445'},
   {t:'دورة «بناء دماغ الطفل في السنوات الخمس الأولى»',d:'جمعية رعاية الطفولة',c:'#3e9b5b'},
   {t:'دورة «ابدأ مشروعك»',d:'بنك التنمية الاجتماعية',c:'#3e9b5b'},
-  {t:'ماجستير تقنيات التعليم',d:'كلية الفنون والعلوم الإنسانية، جامعة جازان',c:'#2f6fb5'}
+  {t:'ماجستير تقنيات التعليم',d:'كلية الفنون والعلوم الإنسانية، جامعة جازان',c:'#2f6fb5'},
+  {t:'دورة «تصميم النماذج الأولية لواجهات المستخدم UI»',d:'منصة سطر – أكاديمية طويق · مستوى مبتدئ · ساعة واحدة · سبتمبر ٢٠٢٦',c:'#3e9b5b',u:'certs/satr-ui.jpg'}
 ];
 
 const corners = [
@@ -356,7 +359,7 @@ document.getElementById('stats').innerHTML = [
 
 document.getElementById('theories').innerHTML = theories.map(t => `<article class="tcard"><h3>${esc(t.n)}</h3><span class="who">${esc(t.w)}</span><p>${esc(t.i)}</p><p class="use"><strong>في روضتي: </strong>${esc(t.u)}</p></article>`).join('');
 document.getElementById('skills').innerHTML = skills.map(s => `<li>${esc(s)}</li>`).join('');
-document.getElementById('timeline').innerHTML = timeline.map(x => `<li style="--c:${x.c}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></li>`).join('');
+document.getElementById('timeline').innerHTML = timeline.map(x => `<li style="--c:${x.c}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span>${x.u ? `<a class="cert" href="${esc(x.u)}" target="_blank" rel="noopener">عرض الشهادة</a>` : ''}</li>`).join('');
 
 document.getElementById('cornersBox').innerHTML = corners.map(c => `<div class="corner">${icons[c.ic]}<h3>${esc(c.n)}</h3><ul>${c.w.map(([t,k,id]) => `<li><a href="${D(id)}" target="_blank" rel="noopener"><span>${esc(t)}</span><span class="tag">${esc(k)}</span></a></li>`).join('')}</ul></div>`).join('');
 
